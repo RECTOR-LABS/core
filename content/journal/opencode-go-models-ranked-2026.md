@@ -69,22 +69,24 @@ Three rows need a footnote:
 
 ## Best value for daily coding
 
-The Intelligence Index is a general composite. Coding inside an agent loop is a narrower job, so I pulled AA's two agentic coding benchmarks for the same models and lined them up with what Go actually lets you use. **TB** is Terminal-Bench 4.1 — 66 terminal tasks across software, machine learning, science, operations, security, hardware and media. **FC** is FrontierCode-AA 2.0 — Cognition's benchmark of 132 changes to real open-source repositories, graded on whether a maintainer would merge them. **Eng** is the Engineering Index and **II** the Intelligence Index. The last two figures are Go's requests per 5 hours and its monthly allowance.
+The Intelligence Index is a general composite. Coding inside an agent loop is a narrower job, so I pulled AA's two agentic coding benchmarks for the same models and lined them up with what Go actually lets you use. Terminal-Bench 4.1 is 66 terminal tasks across software, machine learning, science, operations, security, hardware and media. FrontierCode-AA 2.0 is Cognition's benchmark of 132 changes to real open-source repositories, graded on whether a maintainer would merge them. Sorted by Terminal-Bench score — the rows are the six models above 40 on the Intelligence Index, the plan's top three on FrontierCode, and the two quota outliers (the largest allowance and the highest request rate).
 
-- **Kimi K3.1 Pro** — TB **68.2%** · FC 25.5% · Eng 51.0 · II 46.6 · 588 req / 5 hr · **$60**
-- **MiniMax M4** — TB 56.1% · FC 32.9% · Eng 50.7 · II 46.7 · 790 req / 5 hr · $15
-- **Qwen4 Max** — TB 47.5% · FC 26.5% · Eng 50.0 · II 42.8 · 463 req / 5 hr · $15
-- **GLM-5.4** — TB 46.5% · FC 28.2% · Eng 48.5 · II 41.7 · 198 req / 5 hr · $15
-- **Step 5** — TB 44.4% · FC 25.1% · Eng — · II 40.4 · 1,700 req / 5 hr · $60
-- **Hy4** — TB 37.9% · FC 31.2% · Eng 41.1 · II 34.6 · 2,710 req / 5 hr · $60
-- **Claude Haiku 5.5** — TB 33.3% · FC **34.9%** · Eng 42.6 · II 36.5 · 3,850 req / 5 hr · $15
-- **DeepSeek V4.1 Flash 1017** — TB 32.3% · FC 28.2% · Eng 37.5 · II 32.4 · 43,300 req / 5 hr · **$100**
-- **GLM-5.3** — TB 40.9% · FC 21.6% · Eng — · II 31.6 · 2,640 req / 5 hr · **$200**
-- **Gemini 4 Argon** — TB 58.1% · FC 25.7% · Eng — · II 50.5 · 142 req / 5 hr · $15
+| Model | Terminal-Bench 4.1 | FrontierCode 2.0 | Engineering | Index | Req / 5h | Monthly allowance |
+|---|---:|---:|---:|---:|---:|---:|
+| **Kimi K3.1 Pro** | **68.2%** | 25.5% | 51.0 | 46.6 | 588 | **$60** |
+| Gemini 4 Argon | 58.1% | 25.7% | 57.4 | 50.5 | 142 | $15 |
+| MiniMax M4 | 56.1% | 32.9% | 50.7 | 46.7 | 790 | $15 |
+| Qwen4 Max | 47.5% | 26.5% | 50.0 | 42.8 | 463 | $15 |
+| GLM-5.4 | 46.5% | 28.2% | 48.5 | 41.7 | 198 | $15 |
+| Step 5 | 44.4% | 25.1% | 47.8 | 40.4 | 1,700 | $60 |
+| GLM-5.3 | 40.9% | 21.6% | 37.5 | 31.6 | 2,640 | **$200** |
+| Hy4 | 37.9% | 31.2% | 41.1 | 34.6 | 2,710 | $60 |
+| Claude Haiku 5.5 | 33.3% | **34.9%** | 42.6 | 36.5 | 3,850 | $15 |
+| DeepSeek V4.1 Flash 1017 | 32.3% | 28.2% | 37.5 | 32.4 | 43,300 | $100 |
 
-Below this tier, Go's cheap seats are weak at terminal work: Grok 4.7 at 24.2%, GPT-6 Luna at 12.6% and Beam at 3.0% on Terminal-Bench. Fine for chat, not for an agent loop.
+Go's high-volume seats are weak at terminal work: MiMo-V2.6-Flash at 23.7%, GPT-6 Luna at 12.6% and Beam at 3.0%, despite 30,100, 4,230 and unlimited requests per 5 hours. Fine for chat, not for an agent loop.
 
-Read the last two figures as a pair. Go meters every model on shared 5-hour, weekly and monthly limits, and the monthly figure is a **dollar-denominated usage allowance** — higher is more generous, and Go Plus raises every one of them. Which limit bites first depends on per-request pricing OpenCode doesn't publish, so I won't pretend to compute it.
+Read the last two columns as a pair. Go meters every model on shared 5-hour, weekly and monthly limits, and the monthly figure is a **dollar-denominated usage allowance** — higher is more generous, and Go Plus raises every one of them. Which limit bites first depends on per-request pricing OpenCode doesn't publish, so I won't pretend to compute it.
 
 **My pick for a daily driver: Kimi K3.1 Pro — on the strength of its allowance, not a clean coding win.** The plan's top two split the coding benchmarks. K3.1 Pro is first on AA's whole Terminal-Bench 4.1 leaderboard at 68.2%, two points clear of GPT-6.2 Astra and Gemini 4 Carbon and twelve ahead of M4. M4 is the better repository coder: 32.9% on FrontierCode, second on the plan to Claude Haiku 5.5, where K3.1 Pro's 25.5% is tenth of the 25 — nine Go models score higher. The two sit in the same Intelligence and Engineering class. For sustained daily use, four times the monthly allowance decides it for me. If your work is mostly repository changes, or your usage is bursty and light, take M4.
 
