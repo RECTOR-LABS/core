@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" height="660" role="img" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
 <title>OpenCode Go models ranked by Artificial Analysis Intelligence Index</title>
-<desc>Horizontal bar chart of the 25 scored OpenCode Go models, ascending from Kimi K3 at 17.4 to Gemini 4 Argon at 50.5. Kimi K3.1 Pro (46.6) is highlighted as best value for coding and MiniMax M4 (46.7) as the burst alternative.</desc>
+<desc>Horizontal bar chart of the 25 scored OpenCode Go models, ascending from Kimi K3 at 17.4 to Gemini 4 Argon at 50.5. Kimi K3.1 Pro (46.6) is highlighted as the daily-driver pick and MiniMax M4 (46.7) as the repository-coding pick.</desc>
 <text x="0" y="20" font-size="15" font-weight="700" fill="#3B2C22">OpenCode Go — Intelligence Index</text>
 <text x="0" y="39" font-size="12" fill="#3B2C22" fill-opacity="0.7">Artificial Analysis v5.0.2 · Dec 2026 · 25 of 30 models scored · ascending</text>
 <rect x="0" y="50" width="10" height="10" rx="2" fill="#41CFFF"/>
 <text x="15" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">ceiling</text>
-<rect x="82" y="50" width="10" height="10" rx="2" fill="#A8E063"/>
-<text x="97" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">best value for coding</text>
-<rect x="264" y="50" width="10" height="10" rx="2" fill="#E58C2E"/>
-<text x="279" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">burst alternative</text>
+<rect x="81" y="50" width="10" height="10" rx="2" fill="#A8E063"/>
+<text x="96" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">daily-driver pick</text>
+<rect x="228" y="50" width="10" height="10" rx="2" fill="#E58C2E"/>
+<text x="243" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">repository-coding pick</text>
 <line x1="206.0" y1="78" x2="206.0" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
 <text x="206.0" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">0</text>
 <line x1="284.2" y1="78" x2="284.2" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
