@@ -9,6 +9,14 @@ describe("Markdown", () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
+  it("wraps tables in a keyboard-focusable scroll region", () => {
+    render(<Markdown>{"| a | b |\n|---|---|\n| 1 | 2 |"}</Markdown>);
+    const region = screen.getByRole("region", { name: "Scrollable table" });
+    expect(region).toContainElement(screen.getByRole("table"));
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(region).toHaveClass("table-scroll");
+  });
+
   it("opens links in a new tab with rel=noopener (mirrors the Rails markdown() helper)", () => {
     render(<Markdown>{"[x](https://e.com)"}</Markdown>);
     const link = screen.getByRole("link", { name: "x" });
