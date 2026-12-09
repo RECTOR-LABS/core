@@ -69,7 +69,7 @@ Three rows need a footnote:
 
 ## Best value for daily coding
 
-The Intelligence Index is a general composite. Coding inside an agent loop is a narrower job, so I pulled AA's two agentic coding benchmarks for the same models and lined them up with what Go actually lets you use. Terminal-Bench 4.1 is 66 terminal tasks across software, machine learning, science, operations, security, hardware and media. FrontierCode-AA 2.0 is Cognition's benchmark of 132 changes to real open-source repositories, graded on whether a maintainer would merge them. Sorted by Terminal-Bench score — the rows are the six models above 40 on the Intelligence Index, the plan's top three on FrontierCode, and the two quota outliers (the largest allowance and the highest request rate).
+The Intelligence Index is a general composite. Coding inside an agent loop is a narrower job, so I pulled AA's two agentic coding benchmarks for the same models and lined them up with what Go actually lets you use. Terminal-Bench 4.1 is 66 terminal tasks across software, machine learning, science, operations, security, hardware and media. FrontierCode-AA 2.0 is Cognition's benchmark of 132 changes to real open-source repositories, graded on whether a maintainer would merge them. Sorted by Terminal-Bench score — the rows are the six models above 40 on the Intelligence Index, the plan's top three on FrontierCode, and two volume picks: GLM-5.3 for the plan's largest allowance, and DeepSeek V4.1 Flash 1017 for pairing a $100 allowance with 43,300 requests per 5 hours.
 
 | Model | Terminal-Bench 4.1 | FrontierCode 2.0 | Engineering | Index | Req / 5h | Monthly allowance |
 |---|---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ The Intelligence Index is a general composite. Coding inside an agent loop is a 
 | Claude Haiku 5.5 | 33.3% | **34.9%** | 42.6 | 36.5 | 3,850 | $15 |
 | DeepSeek V4.1 Flash 1017 | 32.3% | 28.2% | 37.5 | 32.4 | 43,300 | $100 |
 
-Go's high-volume seats are weak at terminal work: MiMo-V2.6-Flash at 23.7%, GPT-6 Luna at 12.6% and Beam at 3.0%, despite 30,100, 4,230 and unlimited requests per 5 hours. Fine for chat, not for an agent loop.
+None of Go's 30,000-plus-request seats breaks 34% on Terminal-Bench: Hy4 flash at 17.2%, MiMo-V2.6-Flash at 23.7%, Beam at 3.0%. Fine for chat, not for an agent loop.
 
 Read the last two columns as a pair. Go meters every model on shared 5-hour, weekly and monthly limits, and the monthly figure is a **dollar-denominated usage allowance** — higher is more generous, and Go Plus raises every one of them. Which limit bites first depends on per-request pricing OpenCode doesn't publish, so I won't pretend to compute it.
 
@@ -93,7 +93,7 @@ Read the last two columns as a pair. Go meters every model on shared 5-hour, wee
 - **MiniMax M4** — the repository-coding pick, and the burst alternative: same class as K3.1 Pro, faster burst, $15 monthly allowance.
 - **Step 5** — long sessions: 1,700 requests per 5 hours at $0.69 per Intelligence Index task on AA.
 - **Gemini 4 Argon** — escalation only: second on Go for Terminal-Bench, but 142 requests per 5 hours at $7.06–8.63 per task.
-- **DeepSeek V4.1 Flash 1017** — the firehose: 43,300 requests per 5 hours on a $100 allowance.
+- **DeepSeek V4.1 Flash 1017** — volume with respectable coding scores: 43,300 requests per 5 hours on a $100 allowance.
 - **GLM-5.3** — the volume play: the plan's largest allowance, for long grinding runs at a lower intelligence tier.
 - **Beam** — free and unlimited. Don't burn Go quota on throwaway tasks.
 
