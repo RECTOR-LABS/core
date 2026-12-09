@@ -144,16 +144,22 @@ textarea:focus-visible,
 .prose-journal hr { border: 0; border-top: 1px solid rgba(59, 44, 34, .15); margin: 2rem 0; }
 .prose-journal img { max-width: 100%; height: auto; border-radius: .35rem; }
 
-/* Tables — wide reference tables break out beyond the prose column, centered,
-   capped to the viewport so they never exceed the screen width (no horizontal scroll). */
-.prose-journal table {
+/* Tables — .table-scroll (emitted by <Markdown>) is the breakout box: wide
+   reference tables break out beyond the prose column, centered, capped to the
+   viewport. A table whose columns can't wrap any narrower scrolls inside that
+   box instead of overflowing the page. */
+.prose-journal .table-scroll {
   width: min(70rem, 92vw);
-  border-collapse: collapse;
   margin: 0 0 1.5rem;
-  font-size: .95rem;
+  overflow-x: auto;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
+}
+.prose-journal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95rem;
 }
 .prose-journal thead th { background: rgba(249, 200, 70, .25); text-align: left; font-weight: 600; }
 .prose-journal th,
