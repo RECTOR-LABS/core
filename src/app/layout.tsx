@@ -47,7 +47,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jetbrains.variable}>
+    <html lang="en" className={`${jetbrains.variable} bg-cream`}>
       <body>
         {children}
         <VersionFooter {...versionView()} />
