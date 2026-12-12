@@ -9,6 +9,8 @@ import { loadAchievements } from "@/lib/content/achievements";
 import { numberWithDelimiter } from "@/lib/format";
 
 import { FilterSort, type ActiveWork } from "@/components/islands/FilterSort";
+import { FlagshipProjects, ProjectInquiryLink } from "@/components/home/FlagshipProjects";
+import { getFlagships, getPortfolioCopy } from "@/lib/portfolio";
 
 // ---------------------------------------------------------------------------
 // ISR — revalidate hourly, matching the homepage and the Rails Solid Queue
@@ -71,19 +73,14 @@ export default async function WorkIndexPage() {
   // base order of @works = Work.published.recent), so the Winner/active splits
   // preserve prod's exact ordering without re-sorting.
   const { published } = loadWorks();
-  const winners = published.filter((w) => w.status === "Winner");
-  const active = published.filter((w) => w.status !== "Winner");
-
-  // ---- GitHub repos (graceful degradation: [] when the token is missing) ----
-  const repos = await fetchRepos();
+  const [copy, projects, repos] = await Promise.all([getPortfolioCopy(), getFlagships(published), fetchRepos()]);
+  const selectedSlugs = new Set(projects.map(({ work }) => work.slug));
+  const archive = published.filter((work) => !selectedSlugs.has(work.slug));
+  const winners = archive.filter((w) => w.status === "Winner");
+  const active = archive.filter((w) => w.status !== "Winner");
   const repoByName = new Map<string, Repo>(repos.map((r) => [r.fullName, r]));
   const repoFor = (w: Work): Repo | undefined =>
     w.repoName ? repoByName.get(w.repoName) : undefined;
-
-  // ---- Stats banner ----
-  const { winCount, totalEarnings } = getAchievements();
-  const earned = numberWithDelimiter(totalEarnings);
-  const projectCount = published.length;
 
   // ---- Build the island props from the merged active works ----
   // Rails JS-truthy `||` merge semantics (NOT ??):
@@ -110,38 +107,17 @@ export default async function WorkIndexPage() {
   // Render
   // ---------------------------------------------------------------------------
   return (
-    <main className="container-work">
-      <div className="mb-6 sm:mb-8">
-        <Link href="/" className="back-link">
-          ← Home
-        </Link>
-      </div>
-
-      {/* Header */}
-      <div className="work-header">
-        <h1>Work</h1>
-        <p className="work-tagline">
-          Projects I&apos;ve built, problems I&apos;ve solved, and stories worth telling.
-        </p>
-      </div>
-
-      {/* Stats Banner */}
-      <div className="work-stats-banner">
-        <div className="work-stat">
-          <span className="work-stat-value">{winCount}</span>
-          <span className="work-stat-label">wins</span>
-        </div>
-        <span className="work-stat-divider">•</span>
-        <div className="work-stat">
-          <span className="work-stat-value">~${earned}</span>
-          <span className="work-stat-label">earned</span>
-        </div>
-        <span className="work-stat-divider">•</span>
-        <div className="work-stat">
-          <span className="work-stat-value">{projectCount}</span>
-          <span className="work-stat-label">projects</span>
-        </div>
-      </div>
+    <main className="portfolio portfolio-shell font-mono">
+      <nav className="portfolio-route-nav" aria-label="Site pages">
+        <Link href="/" className="portfolio-text-link">← Home</Link>
+        <Link href="/journal" className="portfolio-text-link">Journal</Link>
+      </nav>
+      <header className="portfolio-route-heading">
+        <p className="portfolio-kicker">Project portfolio</p>
+        <h1>{copy.workTitle}</h1>
+        <p className="portfolio-lede">{copy.workIntro}</p>
+      </header>
+      <FlagshipProjects projects={projects} />
 
       {/* Hackathon Wins Section — server-rendered (static). */}
       {winners.length > 0 && (
@@ -214,9 +190,13 @@ export default async function WorkIndexPage() {
 
       {published.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-[#3B2C22]/70">No work published yet. Check back soon!</p>
+          <p className="text-brown/70">No work published yet. Check back soon!</p>
         </div>
       )}
+      <section className="portfolio-end-cta" aria-labelledby="work-inquiry">
+        <h2 id="work-inquiry">Have a project in mind?</h2>
+        <ProjectInquiryLink />
+      </section>
     </main>
   );
 }
