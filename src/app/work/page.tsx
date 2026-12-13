@@ -1,12 +1,9 @@
-import { cache } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
 import { pageMetadata } from "@/lib/seo";
 import { loadWorks, type Work } from "@/lib/content/works";
 import { fetchRepos, type Repo } from "@/lib/github/repos";
-import { loadAchievements } from "@/lib/content/achievements";
-import { numberWithDelimiter } from "@/lib/format";
 
 import { FilterSort, type ActiveWork } from "@/components/islands/FilterSort";
 import { FlagshipProjects, ProjectInquiryLink } from "@/components/home/FlagshipProjects";
@@ -17,13 +14,6 @@ import { getFlagships, getPortfolioCopy } from "@/lib/portfolio";
 // GitHub-sync cadence.
 // ---------------------------------------------------------------------------
 export const revalidate = 3600;
-
-// ---------------------------------------------------------------------------
-// Route-level React cache — dedupes the synchronous YAML read across
-// generateMetadata and the page component within one render pass.
-// (lib/* stays React-free; only the route file imports `cache`.)
-// ---------------------------------------------------------------------------
-const getAchievements = cache(() => loadAchievements());
 
 // ---------------------------------------------------------------------------
 // Winner badge map — ported 1:1 from the Rails `case work.title` in
@@ -51,22 +41,11 @@ function winnerBadge(title: string): WinnerBadge {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Metadata
-// ---------------------------------------------------------------------------
 export async function generateMetadata(): Promise<Metadata> {
-  // The index view sets no content_for(:meta_description), so it inherits the
-  // site-wide description (byte-identical to the homepage), NOT the on-page
-  // tagline. Title/og/image shape comes from the shared pageMetadata() helper.
-  const { winCount, totalEarnings } = getAchievements();
-  const description = `Full-stack builder. Hackathon hunter. ${winCount} wins, ~$${numberWithDelimiter(totalEarnings)} earned. Building for eternity.`;
-
-  return pageMetadata({ title: "Work", description, path: "/work", ogType: "website" });
+  const { workIntro } = await getPortfolioCopy();
+  return pageMetadata({ title: "Work", description: workIntro, path: "/work", ogType: "website" });
 }
 
-// ---------------------------------------------------------------------------
-// Page component
-// ---------------------------------------------------------------------------
 export default async function WorkIndexPage() {
   // ---- Works (file-based) ----
   // loadWorks() sorts by createdAt desc (mirrors the Rails `recent` scope — the
@@ -75,9 +54,8 @@ export default async function WorkIndexPage() {
   const { published } = loadWorks();
   const [copy, projects, repos] = await Promise.all([getPortfolioCopy(), getFlagships(published), fetchRepos()]);
   const selectedSlugs = new Set(projects.map(({ work }) => work.slug));
-  const archive = published.filter((work) => !selectedSlugs.has(work.slug));
-  const winners = archive.filter((w) => w.status === "Winner");
-  const active = archive.filter((w) => w.status !== "Winner");
+  const winners = published.filter((work) => work.status === "Winner");
+  const active = published.filter((work) => work.status !== "Winner" && !selectedSlugs.has(work.slug));
   const repoByName = new Map<string, Repo>(repos.map((r) => [r.fullName, r]));
   const repoFor = (w: Work): Repo | undefined =>
     w.repoName ? repoByName.get(w.repoName) : undefined;
@@ -103,9 +81,6 @@ export default async function WorkIndexPage() {
     };
   });
 
-  // ---------------------------------------------------------------------------
-  // Render
-  // ---------------------------------------------------------------------------
   return (
     <main className="portfolio portfolio-shell font-mono">
       <nav className="portfolio-route-nav" aria-label="Site pages">

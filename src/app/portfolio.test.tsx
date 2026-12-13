@@ -1,9 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import HomePage from "./page";
-import WorkIndexPage from "./work/page";
+import HomePage, { generateMetadata as generateHomeMetadata } from "./page";
+import WorkIndexPage, { generateMetadata as generateWorkMetadata } from "./work/page";
 import WorkStory, { generateMetadata, generateStaticParams } from "./work/[slug]/page";
 import { loadWorks } from "@/lib/content/works";
+import { getPortfolioCopy } from "@/lib/portfolio";
 
 vi.mock("@/components/home/PortfolioExtras", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/components/home/PortfolioExtras")>(),
@@ -30,12 +31,44 @@ describe("client portfolio routes", () => {
     expect(screen.getByRole("link", { name: "rheza10@gmail.com" })).toHaveAttribute("href", "mailto:rheza10@gmail.com?subject=Project%20inquiry");
   });
 
-  it("lists all published work once, with archive controls", async () => {
-    const { container } = render(await WorkIndexPage());
-    const expected = loadWorks().published.map((work) => `/work/${work.slug}`).sort();
-    const rendered = [...container.querySelectorAll('a[href^="/work/"]')].map((link) => link.getAttribute("href")).sort();
-    expect(rendered).toEqual(expected);
-    expect(container.querySelector(".work-section")).toBeInTheDocument();
+  it("keeps every published winner in the archive, including selected winners", async () => {
+    render(await WorkIndexPage());
+    const { published } = loadWorks();
+    const winnerArchive = within(screen.getByRole("heading", { name: /Hackathon & Bounty Wins/ }).closest("section")!);
+    const selected = within(screen.getByRole("region", { name: "Selected work" }));
+    const winnerLinks = winnerArchive.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(winnerLinks).toEqual(published.filter(({ status }) => status === "Winner").map(({ slug }) => `/work/${slug}`));
+    expect(selected.getByRole("link", { name: "SIP Protocol" })).toHaveAttribute("href", "/work/sip-protocol");
+    expect(winnerArchive.getByRole("link", { name: /SIP Protocol/ })).toHaveAttribute("href", "/work/sip-protocol");
+  });
+
+  it("keeps non-featured active work in the filterable archive", async () => {
+    render(await WorkIndexPage());
+    const activeArchive = within(screen.getByRole("heading", { name: /Active Projects/ }).closest("section")!);
+    const selected = within(screen.getByRole("region", { name: "Selected work" }));
+    const selectedLinks = new Set(selected.getAllByRole("link").map((link) => link.getAttribute("href")));
+    const expected = loadWorks().published
+      .filter(({ status, slug }) => status !== "Winner" && !selectedLinks.has(`/work/${slug}`))
+      .map(({ slug }) => `/work/${slug}`)
+      .sort();
+    expect(activeArchive.getAllByRole("link").map((link) => link.getAttribute("href")).sort()).toEqual(expected);
+    expect(activeArchive.getByRole("button", { name: "All" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["/", "description", generateHomeMetadata],
+    ["/work", "workIntro", generateWorkMetadata],
+  ] as const)("uses portfolio copy for %s search and share descriptions", async (path, field, generateRouteMetadata) => {
+    const [copy, metadata] = await Promise.all([getPortfolioCopy(), generateRouteMetadata()]);
+    expect(metadata.description).toBe(copy[field]);
+    expect(metadata.alternates?.canonical).toBe(path);
+    expect(metadata.openGraph).toMatchObject({
+      type: "website",
+      url: path,
+      description: copy[field],
+      images: [{ url: "/og-image.png" }],
+    });
+    expect(metadata.twitter?.description).toBe(copy[field]);
   });
 
   it("keeps canonical and OG metadata, static params, and the original article", async () => {

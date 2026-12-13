@@ -25,7 +25,7 @@ export function FlagshipProjects({ projects, showArchiveLink = false }: { projec
   if (!projects.length) return null;
 
   return (
-    <section id="selected-work" className="portfolio-section" aria-labelledby="selected-work-title">
+    <section id="selected-work" tabIndex={-1} className="portfolio-section" aria-labelledby="selected-work-title">
       <div className="portfolio-section-heading">
         <h2 id="selected-work-title">Selected work</h2>
         {showArchiveLink && <Link className="portfolio-text-link" href="/work">All projects <ArrowUpRight size={16} aria-hidden="true" /></Link>}

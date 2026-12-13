@@ -3,6 +3,7 @@ import { defineCollection, defineConfig, fields } from "v0-cms/config";
 
 const text = () => z.string().trim().min(1);
 const paragraph = () => fields.textarea().min(1);
+const requiredImageMetadata = ["imageAlt", "imageWidth", "imageHeight"] as const;
 
 export default defineConfig({
   collections: {
@@ -45,6 +46,18 @@ export default defineConfig({
         imageCaption: text().optional(),
         imageWidth: z.number().int().positive().optional(),
         imageHeight: z.number().int().positive().optional(),
+      }).superRefine((entry, ctx) => {
+        if (!entry.image) return;
+
+        for (const field of requiredImageMetadata) {
+          if (entry[field] === undefined) {
+            ctx.addIssue({
+              code: "custom",
+              path: [field],
+              message: "Required when an image is set.",
+            });
+          }
+        }
       }),
     }),
   },

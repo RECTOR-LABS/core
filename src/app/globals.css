@@ -253,6 +253,7 @@ textarea:focus-visible,
 .portfolio-inquiry p:not(.portfolio-kicker) { max-width: 56ch; }
 .portfolio-email { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-cream); text-underline-offset: .25rem; overflow-wrap: anywhere; }
 .portfolio-email:focus-visible { outline-color: var(--color-cream); }
+#selected-work:focus-visible,
 .portfolio-inquiry:focus-visible { outline: 2px solid var(--color-brown); outline-offset: 4px; }
 .portfolio-notes { display: grid; gap: 2rem; }
 .portfolio-notes > div { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; min-width: 0; }

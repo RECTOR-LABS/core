@@ -1,27 +1,23 @@
-import { cache, Suspense } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { FlagshipProjects } from "@/components/home/FlagshipProjects";
 import { PortfolioGitHub, PortfolioWritingAndAwards } from "@/components/home/PortfolioExtras";
 import { PortfolioHero, PortfolioInquiry, PortfolioProcess } from "@/components/home/PortfolioHome";
 import { loadAchievements } from "@/lib/content/achievements";
 import { loadWorks } from "@/lib/content/works";
-import { numberWithDelimiter } from "@/lib/format";
 import { getFlagships, getPortfolioCopy } from "@/lib/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
-const getAchievements = cache(() => loadAchievements());
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { winCount, totalEarnings } = getAchievements();
-  const summary = `${winCount} wins, ~$${numberWithDelimiter(totalEarnings)} earned`;
-  const description = `Full-stack builder. Hackathon hunter. ${summary}. Building for eternity.`;
+  const { description } = await getPortfolioCopy();
   return pageMetadata({ description, path: "/", ogType: "website" });
 }
 
 export default async function HomePage() {
   const [copy, projects] = await Promise.all([getPortfolioCopy(), getFlagships(loadWorks().published)]);
-  const achievements = getAchievements();
+  const achievements = loadAchievements();
 
   return (
     <main className="portfolio portfolio-shell font-mono">
