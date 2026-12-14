@@ -11,7 +11,7 @@ describe("loadResume", () => {
 
   it("personal section has the correct name and email", () => {
     const resume = loadResume(REAL_YAML);
-    expect(resume.personal.name).toBe("Rheza Sulaiman");
+    expect(resume.personal.name).toBe("Rector");
     expect(resume.personal.alias).toBe("RECTOR");
     expect(resume.personal.email).toBe("rector@rectorspace.com");
     expect(resume.personal.location).toBe("Jakarta, Indonesia");

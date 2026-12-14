@@ -17,7 +17,7 @@ export function PortfolioHero({ copy, hasSelectedWork }: { copy: PortfolioCopy; 
         <div className="portfolio-identity">
           <Image src="/images/rector_profile_image.png" alt="" width={60} height={60} className="portfolio-avatar" />
           <div>
-            <p>Assalamu&apos;alaikum! I&apos;m RECTOR.</p>
+            <p>Assalamu&apos;alaikum! I&apos;m Rector.</p>
             <p className="portfolio-kicker">Building for Eternity</p>
           </div>
         </div>

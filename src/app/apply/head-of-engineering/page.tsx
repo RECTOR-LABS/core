@@ -53,12 +53,13 @@ const getResume = cache(() => loadResume());
 
 export function generateMetadata(): Metadata {
   const resume = getResume();
+  const title = `${resume.personal.name} — Head of Engineering (Crypto / Fintech)`;
   return {
-    title: "Rheza Sulaiman — Head of Engineering (Crypto / Fintech)",
+    title,
     description:
       "Crypto-native engineering leader. Tech Lead @ Arbital. 1st of 116 in a Solana security audit. Ships production systems across Rust, TypeScript, Python.",
     openGraph: {
-      title: "Rheza Sulaiman — Head of Engineering (Crypto / Fintech)",
+      title,
       description: resume.summary.web,
       type: "profile",
     },
@@ -157,8 +158,6 @@ export default function HeadOfEngineeringPage() {
               {personal.name}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              <span className="font-medium text-foreground">{personal.alias}</span>
-              {" · "}
               Head of Engineering — Fintech (Crypto)
             </p>
 
