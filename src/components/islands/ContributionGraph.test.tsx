@@ -128,6 +128,23 @@ describe("ContributionGraph", () => {
     });
   });
 
+  it("offers one keyboard stop for the heatmap and an expandable table of actual days", async () => {
+    render(<ContributionGraph {...defaultProps} />);
+    const graph = screen.getByRole("region", { name: "Contribution heatmap for 2026" });
+    expect(graph).toHaveAttribute("tabindex", "0");
+    expect(graph.querySelectorAll(".contribution-day[tabindex]")).toHaveLength(0);
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+
+    const details = screen.getByText("View daily contributions").closest("details")!;
+    details.open = true;
+    await screen.findByRole("table", { name: "Daily contributions for 2026" });
+    expect(screen.getByRole("row", { name: "Jan 7, 2026 0" })).toBeInTheDocument();
+    expect(screen.getAllByRole("row")).toHaveLength(11);
+
+    fireEvent.click(screen.getByRole("button", { name: "2025" }));
+    expect(screen.getByRole("table", { name: "Daily contributions for 2025" })).toBeInTheDocument();
+  });
+
   describe("grid cells", () => {
     it("renders the correct total number of .contribution-day cells (real + padding)", () => {
       render(<ContributionGraph {...defaultProps} />);
