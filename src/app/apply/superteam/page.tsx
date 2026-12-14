@@ -82,7 +82,7 @@ export default function SuperteamPage() {
   const buildDate = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="superteam-page">
+    <main id="main-content" tabIndex={-1} className="superteam-page">
       <div className="superteam-container">
         {/* ── 2. Header ──────────────────────────────── */}
         <header className="superteam-header">
@@ -269,6 +269,6 @@ export default function SuperteamPage() {
           <p>{buildDate}</p>
         </footer>
       </div>
-    </div>
+    </main>
   );
 }

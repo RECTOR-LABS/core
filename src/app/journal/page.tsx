@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function JournalIndex() {
   const { published } = loadPosts();
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-6 py-16">
       <h1 className="text-3xl font-bold mb-8">Journal</h1>
       <ul className="journal-list">
         {published.map((post) => {

@@ -87,7 +87,7 @@ export default async function WorkIndexPage() {
         <Link href="/" className="portfolio-text-link">← Home</Link>
         <Link href="/journal" className="portfolio-text-link">Journal</Link>
       </nav>
-      <header className="portfolio-route-heading">
+      <header id="main-content" tabIndex={-1} className="portfolio-route-heading">
         <p className="portfolio-kicker">Project portfolio</p>
         <h1>{copy.workTitle}</h1>
         <p className="portfolio-lede">{copy.workIntro}</p>

@@ -30,6 +30,7 @@ export async function generateMetadata(
     description: work.summary,
     path: `/work/${slug}`,
     ogType: "article",
+    socialImage: { url: `/social/work/${slug}`, alt: `${work.title} — RectorSpace case study` },
   });
 }
 
@@ -56,7 +57,7 @@ export default async function WorkStory(
           ← Back to Work
         </Link>
       </div>
-      <article className="max-w-none">
+      <article id="main-content" tabIndex={-1} className="max-w-none">
         <header className="mb-6 sm:mb-8 pb-6 sm:pb-8 border-b-2 border-[#3B2C22]/10">
           {summary && <p className="portfolio-kicker">Selected work / {work.category}</p>}
           <h1 className={summary ? "portfolio-detail-title" : "text-2xl sm:text-4xl font-bold mb-4 text-[#3B2C22]"}>{work.title}</h1>

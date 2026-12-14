@@ -149,6 +149,15 @@ describe("pageMetadata — article page", () => {
   });
 });
 
+it("uses a custom social image without changing the canonical URL", () => {
+  const socialImage = { url: "/social/work/sip-protocol", alt: "SIP Protocol — RectorSpace case study" };
+  const meta = pageMetadata({ title: "SIP Protocol", description: "A project", path: "/work/sip-protocol", ogType: "article", socialImage });
+
+  expect(meta.alternates?.canonical).toBe("/work/sip-protocol");
+  expect(meta.openGraph?.images).toEqual([{ ...socialImage, width: 1200, height: 630 }]);
+  expect(meta.twitter?.images).toEqual([socialImage.url]);
+});
+
 describe("pageMetadata — ogType defaulting", () => {
   it("defaults openGraph.type to 'website' when ogType is omitted", () => {
     const meta = pageMetadata({ description: "x", path: "/labs" });

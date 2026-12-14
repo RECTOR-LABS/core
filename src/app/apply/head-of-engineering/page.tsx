@@ -191,7 +191,7 @@ export default function HeadOfEngineeringPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-5 pb-24">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-5 pb-24">
         {/* ── METRICS ──────────────────────────────────────────────────────── */}
         <ScrollReveal className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" delay={70}>
           {METRICS.map((m) => (
