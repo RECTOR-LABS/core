@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { SWRConfig } from "swr";
 import { ContributionGraph } from "./ContributionGraph";
 import type { YearContributions } from "@/lib/github/contributions";
 
@@ -108,6 +109,31 @@ const defaultProps = {
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
+
+it("requests an older year on selection, offers retry, and reuses the loaded data", async () => {
+  const fetchYear = vi.fn()
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json(data2025));
+  vi.stubGlobal("fetch", fetchYear);
+  try {
+    render(
+      <SWRConfig value={{ provider: () => new Map() }}>
+        <ContributionGraph years={[{ year: 2026, data: data2026 }, { year: 2025 }]} defaultYear={2026} />
+      </SWRConfig>,
+    );
+    expect(fetchYear).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "2025" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Loading contributions for 2025");
+    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    await screen.findByRole("region", { name: "Contribution heatmap for 2025" });
+    fireEvent.click(screen.getByRole("button", { name: "2026" }));
+    fireEvent.click(screen.getByRole("button", { name: "2025" }));
+    expect(screen.getByRole("region", { name: "Contribution heatmap for 2025" })).toBeInTheDocument();
+    expect(fetchYear.mock.calls).toEqual([["/api/contributions/2025"], ["/api/contributions/2025"]]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 describe("ContributionGraph", () => {
   describe("year tabs", () => {

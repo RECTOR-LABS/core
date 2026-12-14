@@ -6,7 +6,7 @@ import { TechStackBar } from "@/components/home/TechStackBar";
 import { ContributionGraph } from "@/components/islands/ContributionGraph";
 import { loadAchievements } from "@/lib/content/achievements";
 import { loadPosts } from "@/lib/content/posts";
-import { fetchAvailableYears, fetchContributions } from "@/lib/github/contributions";
+import { fetchAvailableYears, fetchContributionGraph, CONTRIBUTION_YEAR_LIMIT } from "@/lib/github/contributions";
 import { aggregateStats, currentlyBuilding, fetchRepos, latest } from "@/lib/github/repos";
 import { currentStack } from "@/lib/github/tech-stack";
 
@@ -33,10 +33,16 @@ export function PortfolioWritingAndAwards({ achievements }: { achievements: Retu
 
 export async function PortfolioGitHub({ winnerProjects }: { winnerProjects: ReturnType<typeof loadAchievements>["winnerProjects"] }) {
   const [repos, availableYears] = await Promise.all([fetchRepos(), fetchAvailableYears()]);
-  const years = (await Promise.all(
-    availableYears.slice(0, 5).map(async ({ year }) => ({ year, data: await fetchContributions(year) })),
-  )).filter(({ data }) => data.contributions.length > 0);
-  if (!repos.length && !years.length) return null;
+  const available = availableYears.slice(0, CONTRIBUTION_YEAR_LIMIT);
+  let initial: { year: number; data: NonNullable<Awaited<ReturnType<typeof fetchContributionGraph>>> } | undefined;
+  for (const { year } of available) {
+    const data = await fetchContributionGraph(year);
+    if (data) {
+      initial = { year, data };
+      break;
+    }
+  }
+  if (!repos.length && !initial) return null;
 
   const now = new Date();
   const building = currentlyBuilding(repos);
@@ -45,7 +51,10 @@ export async function PortfolioGitHub({ winnerProjects }: { winnerProjects: Retu
   return (
     <section className="portfolio-section" aria-labelledby="activity-title">
       <div className="portfolio-section-heading"><h2 id="activity-title">Building in public</h2></div>
-      {years.length > 0 && <ContributionGraph years={years} defaultYear={years[0].year} />}
+      {initial && <ContributionGraph
+        years={available.map(({ year }) => year === initial.year ? initial : { year })}
+        defaultYear={initial.year}
+      />}
       {building && <ActivityBar repo={building} stats={aggregateStats(repos)} now={now} />}
       {repos.length > 0 && (
         <div className="mt-6 flex flex-col gap-3">
