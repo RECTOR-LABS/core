@@ -17,6 +17,8 @@ vi.mock("@/lib/github/repos", async (importOriginal) => ({
 vi.mock("@/lib/github/contributions", () => ({
   fetchAvailableYears: vi.fn().mockResolvedValue([]),
   fetchContributions: vi.fn(),
+  CONTRIBUTION_YEAR_LIMIT: 5,
+  fetchContributionGraph: vi.fn().mockResolvedValue(null),
 }));
 
 describe("client portfolio routes", () => {
