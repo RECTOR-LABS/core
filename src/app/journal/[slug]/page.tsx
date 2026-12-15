@@ -44,6 +44,7 @@ export async function generateMetadata(
     description: post.summary,
     path: `/journal/${slug}`,
     ogType: "article",
+    socialImage: { url: `/social/journal/${slug}`, alt: `${post.title} — RectorSpace journal` },
   });
 }
 
@@ -56,7 +57,7 @@ export default async function JournalPost(
   const iso = post.date.toISOString().slice(0, 10);
   const [intro, outro, radarKey] = splitOnRadar(post.body);
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-6 py-16">
       <article>
         <h1 className="text-3xl font-bold">{post.title}</h1>
         <p className="text-sm opacity-70 mb-8">

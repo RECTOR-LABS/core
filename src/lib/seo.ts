@@ -44,6 +44,7 @@ export interface PageMetaInput {
   path: string;
   /** Open Graph type. Defaults to "website"; story/article pages pass "article". */
   ogType?: "website" | "article";
+  socialImage?: { url: string; alt: string };
 }
 
 /**
@@ -54,13 +55,14 @@ export interface PageMetaInput {
  * - `og:title`:      drops the `• Building for Eternity` tail →
  *   `"<title> • RECTOR"` (homepage: same as the full title).
  * - `alternates.canonical` and `openGraph.url`: the relative `path`.
- * - `openGraph.images` / `twitter.images`: the shared `/og-image.png`.
+ * - `openGraph.images` / `twitter.images`: the supplied image or shared `/og-image.png`.
  */
 export function pageMetadata({
   title,
   description,
   path,
   ogType = "website",
+  socialImage = { url: OG_IMAGE_PATH, alt: OG_IMAGE_ALT },
 }: PageMetaInput): Metadata {
   const fullTitle = title
     ? `${title} • ${SITE_NAME} • ${TITLE_SUFFIX}`
@@ -79,10 +81,9 @@ export function pageMetadata({
       description,
       images: [
         {
-          url: OG_IMAGE_PATH,
+          ...socialImage,
           width: OG_IMAGE_WIDTH,
           height: OG_IMAGE_HEIGHT,
-          alt: OG_IMAGE_ALT,
         },
       ],
     },
@@ -92,7 +93,7 @@ export function pageMetadata({
       creator: TWITTER_HANDLE,
       title: ogTitle,
       description,
-      images: [OG_IMAGE_PATH],
+      images: [socialImage.url],
     },
   };
 }

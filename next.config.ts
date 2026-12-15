@@ -1,7 +1,18 @@
 import type { NextConfig } from "next";
+import { SITE_URL } from "./src/lib/site";
+
+const wwwHost = `www.${new URL(SITE_URL).hostname}`.replaceAll(".", "\\.");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: wwwHost }],
+      destination: `${SITE_URL}/:path*`,
+      permanent: true,
+    }];
+  },
   async headers() {
     const production = process.env.NODE_ENV === "production";
 

@@ -13,7 +13,7 @@ export function PortfolioHero({ copy, hasSelectedWork }: { copy: PortfolioCopy; 
           <Link href="/journal">Journal</Link>
         </nav>
       </header>
-      <section className="portfolio-hero" aria-labelledby="portfolio-offer">
+      <section id="main-content" tabIndex={-1} className="portfolio-hero" aria-labelledby="portfolio-offer">
         <div className="portfolio-identity">
           <Image src="/images/rector_profile_image.png" alt="" width={60} height={60} className="portfolio-avatar" />
           <div>

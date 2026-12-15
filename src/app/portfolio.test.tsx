@@ -75,7 +75,7 @@ describe("client portfolio routes", () => {
     const params = Promise.resolve({ slug: "sip-protocol" });
     const metadata = await generateMetadata({ params });
     expect(metadata.alternates?.canonical).toBe("/work/sip-protocol");
-    expect(JSON.stringify(metadata.openGraph?.images)).toContain("/og-image.png");
+    expect(JSON.stringify(metadata.openGraph?.images)).toContain("/social/work/sip-protocol");
     expect(generateStaticParams()).toEqual(loadWorks().published.map(({ slug }) => ({ slug })));
     render(await WorkStory({ params }));
     expect(screen.getByText("The outcome")).toBeInTheDocument();

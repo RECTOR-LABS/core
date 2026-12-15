@@ -153,6 +153,32 @@ textarea:focus-visible,
   border-bottom: 1px solid var(--portfolio-rule);
 }
 
+.skip-link {
+  position: fixed;
+  inset: 1rem auto auto 1rem;
+  z-index: 100;
+  padding: .625rem .875rem;
+  background: var(--color-cream);
+  color: var(--color-brown);
+  border-radius: .375rem;
+  font-weight: 700;
+}
+
+.skip-link:not(:focus) {
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.portfolio-nav a, .portfolio-route-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 .portfolio-nav nav, .portfolio-footer nav { display: flex; gap: 1rem; }
 .portfolio-nav a, .portfolio-footer a { color: var(--color-brown); text-decoration: none; }
 .portfolio-nav a:hover, .portfolio-footer a:hover { text-decoration: underline; text-underline-offset: .25rem; }
@@ -1386,14 +1412,14 @@ textarea:focus-visible,
    ======================================== */
 
 .version-footer {
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
 }
 
 .version-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   background-color: rgba(59, 44, 34, 0.9); /* brown @ 90% */
@@ -1454,8 +1480,7 @@ textarea:focus-visible,
 
 @media (max-width: 640px) {
   .version-footer {
-    bottom: 0.5rem;
-    right: 0.5rem;
+    padding: .5rem;
   }
 
   .version-info {

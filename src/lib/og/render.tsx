@@ -47,6 +47,26 @@ const profileBuffer = fs.readFileSync(
 // rendering engine); composition and visual weight are faithfully reproduced.
 // Satori requires display:flex on every multi-child element.
 // ---------------------------------------------------------------------------
+export function renderContentCard(title: string, section: "work" | "journal"): ImageResponse {
+  return new ImageResponse(
+    <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: "72px 84px", background: "#FFF7E1", color: "#3B2C22", fontFamily: "JetBrains Mono" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#8A4A12" }}>
+        <div style={{ width: 48, height: 4, background: "#8A4A12" }} />
+        {section === "work" ? "CASE STUDY" : "JOURNAL"}
+      </div>
+      <div style={{ display: "flex", fontWeight: 700, fontSize: title.length > 70 ? 54 : 68, lineHeight: 1.15 }}>{title}</div>
+      <div style={{ display: "flex", borderTop: "2px solid #3B2C22", paddingTop: 22, fontSize: 26 }}>RECTORSPACE · Building for Eternity</div>
+    </div>,
+    {
+      ...size,
+      fonts: [
+        { name: "JetBrains Mono", data: regularFont, weight: 400 },
+        { name: "JetBrains Mono", data: boldFont, weight: 700 },
+      ],
+    },
+  );
+}
+
 export async function renderOgImage(): Promise<ImageResponse> {
   const { winCount, totalEarnings } = loadAchievements();
   const stats = `Full-stack builder. Hackathon hunter. ${winCount} wins, ~$${numberWithDelimiter(totalEarnings)} earned.`;
