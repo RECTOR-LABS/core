@@ -12,8 +12,8 @@
 //   RESUME_OUT_DIR=/tmp/resume-test node scripts/generate-resume-pdf.mjs
 //
 // Default output: ~/Documents/secret/ (RECTOR's established resume paths)
-//   ~/Documents/secret/rheza-sulaiman-resume.html
-//   ~/Documents/secret/rheza-sulaiman-resume.pdf
+//   ~/Documents/secret/rector-resume.html
+//   ~/Documents/secret/rector-resume.pdf
 //
 // Data loading: reads web/data/{resume,achievements}.yml via js-yaml (already
 // a production dep). The existing loaders (resume.ts / achievements.ts) live
@@ -430,7 +430,7 @@ function buildHtml(resume, achievements, stats) {
 
   <!-- 1. Header -->
   <div class="header">
-    <h1>${escapeHtml(personal.name.toUpperCase())}</h1>
+    <h1>${escapeHtml(personal.name)}</h1>
     <div class="contact-line">
       ${contactLine}
     </div>
@@ -486,8 +486,8 @@ async function main() {
   // exists; for --out /tmp/resume-test create if needed).
   fs.mkdirSync(outDir, { recursive: true });
 
-  const htmlPath = path.join(outDir, "rheza-sulaiman-resume.html");
-  const pdfPath  = path.join(outDir, "rheza-sulaiman-resume.pdf");
+  const htmlPath = path.join(outDir, "rector-resume.html");
+  const pdfPath  = path.join(outDir, "rector-resume.pdf");
 
   // 1. Load data
   console.log("Loading data…");
