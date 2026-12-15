@@ -235,16 +235,17 @@ export function FilterSort({ works }: FilterSortProps) {
         <h2 className="work-section-title">
           <span className="work-section-icon">🔨</span>
           Active Projects
-          <span className="work-counter">{counterLabel}</span>
         </h2>
+        <span className="work-counter" role="status">{counterLabel}</span>
       </div>
 
       {/* Filter Chips + Sort Buttons */}
       <div className="filter-bar">
-        <div className="filter-chips">
+        <div className="filter-chips" role="group" aria-label="Filter by technology">
           <button
             type="button"
             className={"filter-chip" + (isAllActive ? " active" : "")}
+            aria-pressed={isAllActive}
             data-tech="all"
             onClick={() => toggleFilter("all")}
           >
@@ -258,6 +259,7 @@ export function FilterSort({ works }: FilterSortProps) {
                 key={value}
                 type="button"
                 className={"filter-chip" + (active ? " active" : "")}
+                aria-pressed={active}
                 data-tech={value}
                 onClick={() => toggleFilter(value)}
               >
@@ -267,8 +269,8 @@ export function FilterSort({ works }: FilterSortProps) {
           })}
         </div>
 
-        <div className="sort-buttons">
-          <span className="sort-label">Sort:</span>
+        <div className="sort-buttons" role="radiogroup" aria-label="Sort projects">
+          <span className="sort-label" aria-hidden="true">Sort:</span>
           {(
             [
               ["date", "Latest"],
@@ -277,15 +279,20 @@ export function FilterSort({ works }: FilterSortProps) {
               ["alpha", "A-Z"],
             ] as const
           ).map(([value, label]) => (
-            <button
+            <label
               key={value}
-              type="button"
-              className={"sort-btn" + (sortBy === value ? " active" : "")}
-              data-sort={value}
-              onClick={() => setSort(value)}
+              className={"sort-btn has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2" + (sortBy === value ? " active" : "")}
             >
+              <input
+                type="radio"
+                name="work-sort"
+                className="sr-only"
+                value={value}
+                checked={sortBy === value}
+                onChange={() => setSort(value)}
+              />
               {label}
-            </button>
+            </label>
           ))}
         </div>
       </div>

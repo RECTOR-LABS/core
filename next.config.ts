@@ -1,6 +1,36 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    const production = process.env.NODE_ENV === "production";
+
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ...(production ? [
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          {
+            // Observe inline Next hydration and integrations before enforcing a policy.
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "form-action 'self'",
+              "img-src 'self' data: https:",
+              "style-src 'self' 'unsafe-inline'",
+              "script-src 'self' https://va.vercel-scripts.com",
+              "connect-src 'self' https://vitals.vercel-insights.com",
+            ].join("; "),
+          },
+        ] : []),
+      ],
+    }];
+  },
   outputFileTracingIncludes: {
     "/": ["./.v0-cms/**/*.md", "./content/work/**/*.md"],
     "/work": ["./.v0-cms/**/*.md", "./content/work/**/*.md"],

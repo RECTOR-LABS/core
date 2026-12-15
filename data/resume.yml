@@ -5,7 +5,7 @@
 # Awards are NOT here — loaded from config/achievements.yml via Achievement model.
 ---
 personal:
-  name: Rheza Sulaiman
+  name: Rector
   alias: RECTOR
   location: Jakarta, Indonesia
   email: rector@rectorspace.com
