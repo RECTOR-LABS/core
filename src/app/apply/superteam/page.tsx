@@ -47,10 +47,11 @@ const getResume = cache(() => loadResume());
 // ---------------------------------------------------------------------------
 export function generateMetadata(): Metadata {
   const resume = getResume();
+  const title = `${resume.personal.name} — Superteam Application`;
   return {
-    title: "RECTOR | Superteam Application",
+    title,
     openGraph: {
-      title: "Rheza Sulaiman — Superteam Application",
+      title,
       description: resume.summary.web,
       type: "profile",
     },
@@ -96,7 +97,7 @@ export default function SuperteamPage() {
           />
           <h1 className="name">{personal.name}</h1>
           <p className="alias">
-            {personal.alias} · {personal.location}
+            {personal.location}
           </p>
           <p className="tagline">{summary.web}</p>
 
