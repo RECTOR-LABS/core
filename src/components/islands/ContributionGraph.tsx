@@ -42,6 +42,7 @@ const fmtMonth = (d: string) => formatUTC(d, { month: "short" }); // "Jan"
 
 export function ContributionGraph({ years, defaultYear }: ContributionGraphProps) {
   const [selectedYear, setSelectedYear] = useState<number>(defaultYear);
+  const [showDaily, setShowDaily] = useState(false);
 
   // Guard: no years at all
   if (years.length === 0) return null;
@@ -149,17 +150,19 @@ export function ContributionGraph({ years, defaultYear }: ContributionGraphProps
       {/* Streak badge */}
       <div className="streak-badge">{streakSegments}</div>
 
-      {/* Month labels — key by position: a 12-month "last" window can legitimately
-          repeat a month (e.g. Jan at both ends), so the month string alone collides. */}
-      <div className="contribution-months">
-        {monthsInOrder.map((month, i) => (
-          <span key={`${month}-${i}`} className="month-label">{month}</span>
-        ))}
-      </div>
-
-      {/* Grid */}
-      <div className="contribution-graph">
-        <div className="contribution-grid">
+      <div
+        className="contribution-graph"
+        role="region"
+        aria-label={`Contribution heatmap for ${selected.year}`}
+        tabIndex={0}
+      >
+        {/* A rolling 12-month window can repeat a month at both ends. */}
+        <div className="contribution-months" aria-hidden="true">
+          {monthsInOrder.map((month, i) => (
+            <span key={`${month}-${i}`} className="month-label">{month}</span>
+          ))}
+        </div>
+        <div className="contribution-grid" aria-hidden="true">
           {data.weeks.map((week, weekIdx) => {
             const realCells = week.map((day, dayIdx) => {
               const isBusiest =
@@ -213,6 +216,33 @@ export function ContributionGraph({ years, defaultYear }: ContributionGraphProps
           <span>More</span>
         </div>
       </div>
+
+      <details className="mt-4 text-sm" onToggle={(event) => setShowDaily(event.currentTarget.open)}>
+        <summary className="w-fit cursor-pointer font-bold text-link underline underline-offset-4">
+          View daily contributions
+        </summary>
+        {showDaily && (
+          <div className="mt-3 max-h-64 overflow-auto" role="region" aria-label="Scrollable daily contributions" tabIndex={0}>
+            <table className="w-full text-left">
+              <caption className="sr-only">Daily contributions for {selected.year}</caption>
+              <thead>
+                <tr className="border-b border-brown/25">
+                  <th scope="col" className="px-2 py-1">Date</th>
+                  <th scope="col" className="px-2 py-1 text-right">Contributions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {allDays.map((day) => (
+                  <tr key={day.date} className="border-b border-brown/15">
+                    <th scope="row" className="px-2 py-1 font-normal"><time dateTime={day.date}>{fmtFull(day.date)}</time></th>
+                    <td className="px-2 py-1 text-right tabular-nums">{numberWithDelimiter(day.count)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </details>
     </div>
   );
 }

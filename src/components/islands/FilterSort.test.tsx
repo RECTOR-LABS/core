@@ -106,9 +106,8 @@ function chip(label: string): HTMLElement {
 }
 
 function sortBtn(label: string): HTMLElement {
-  // Sort buttons live inside .sort-buttons; scope to avoid colliding with chips.
-  const container = document.querySelector<HTMLElement>(".sort-buttons")!;
-  return within(container).getByRole("button", { name: label });
+  const group = screen.getByRole("radiogroup", { name: "Sort projects" });
+  return within(group).getByRole("radio", { name: label });
 }
 
 function counterText(): string {
@@ -157,12 +156,13 @@ describe("FilterSort island", () => {
       ]);
     });
 
-    it("renders the 4 sort buttons with the Latest one active by default", () => {
+    it("exposes four sort choices with Latest selected by default", () => {
       render(<FilterSort works={sortFixtures} />);
-      expect(sortBtn("Latest").className).toContain("active");
-      expect(sortBtn("Stars").className).not.toContain("active");
-      expect(sortBtn("Commits").className).not.toContain("active");
-      expect(sortBtn("A-Z").className).not.toContain("active");
+      expect(screen.getAllByRole("radio")).toHaveLength(4);
+      expect(sortBtn("Latest")).toBeChecked();
+      expect(sortBtn("Stars")).not.toBeChecked();
+      expect(sortBtn("Commits")).not.toBeChecked();
+      expect(sortBtn("A-Z")).not.toBeChecked();
     });
 
     it("marks the All chip active by default (no techs selected)", () => {
@@ -186,8 +186,8 @@ describe("FilterSort island", () => {
       fireEvent.click(sortBtn("Stars"));
       // charlie (99) > alpha (5) > bravo (1)
       expect(titles(visibleCards())).toEqual(["Charlie", "Alpha", "Bravo"]);
-      expect(sortBtn("Stars").className).toContain("active");
-      expect(sortBtn("Latest").className).not.toContain("active");
+      expect(sortBtn("Stars")).toBeChecked();
+      expect(sortBtn("Latest")).not.toBeChecked();
     });
 
     it("sorts by commits descending", () => {
@@ -210,9 +210,9 @@ describe("FilterSort island", () => {
       fireEvent.click(chip("Rust"));
       // Only bravo has Rust
       expect(titles(visibleCards())).toEqual(["Bravo"]);
-      // All chip no longer active, Rust chip active
-      expect(chip("Rust").className).toContain("active");
-      expect(chip("All").className).not.toContain("active");
+      expect(screen.getByRole("button", { name: "Rust", pressed: true })).toBe(chip("Rust"));
+      expect(screen.getByRole("button", { name: "All", pressed: false })).toBe(chip("All"));
+      expect(screen.getByRole("status")).toHaveTextContent("1 project");
     });
 
     it("treats multiple selected techs as an OR (union)", () => {
@@ -265,7 +265,7 @@ describe("FilterSort island", () => {
       fireEvent.click(chip("Anchor"));
       expect(visibleCards().length).toBe(0);
       expect(noResultsHidden()).toBe(false); // visible
-      expect(counterText()).toBe("0 projects");
+      expect(screen.getByRole("status")).toHaveTextContent("0 projects");
     });
 
     it("keeps the no-results message hidden while results exist", () => {
@@ -470,14 +470,14 @@ describe("FilterSort island", () => {
     it("initializes the sort from ?sort=stars", () => {
       window.history.replaceState({}, "", "/work?sort=stars");
       render(<FilterSort works={sortFixtures} />);
-      expect(sortBtn("Stars").className).toContain("active");
+      expect(sortBtn("Stars")).toBeChecked();
       expect(titles(visibleCards())).toEqual(["Charlie", "Alpha", "Bravo"]);
     });
 
     it("ignores an invalid ?sort value (falls back to date)", () => {
       window.history.replaceState({}, "", "/work?sort=bogus");
       render(<FilterSort works={sortFixtures} />);
-      expect(sortBtn("Latest").className).toContain("active");
+      expect(sortBtn("Latest")).toBeChecked();
       expect(titles(visibleCards())).toEqual(["Bravo", "Charlie", "Alpha"]);
     });
 

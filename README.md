@@ -1,191 +1,131 @@
-<div align="center">
+<img src="src/app/icon.png" width="72" alt="CORE icon" align="left">
 
-# 🏛️ CORE
+# CORE
 
-**The Next.js platform powering the complete rectorspace.com ecosystem**
+*The Next.js platform powering the complete [rectorspace.com](https://rectorspace.com) ecosystem.*
 
-[![Live](https://img.shields.io/badge/🌐_Live-rectorspace.com-41CFFF?style=for-the-badge)](https://rectorspace.com)
-[![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Live](https://img.shields.io/badge/live-rectorspace.com-41CFFF?style=flat-square)](https://rectorspace.com)
+[![CI](https://github.com/RECTOR-LABS/core/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/RECTOR-LABS/core/actions/workflows/ci.yml)
+[![Next.js](https://img.shields.io/badge/Next.js_16-black?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-3c873a?style=flat-square)](https://nodejs.org)
 
-✅ **Live on Vercel** | ⚡ **Next.js 16 · App Router** | 🕌 **Built with Ihsan**
+[Overview](#overview) • [Sections](#sections) • [Get started](#get-started) • [Architecture](#architecture) • [Development](#development) • [Resources](#resources)
 
-[🌐 Visit Live](https://rectorspace.com) • [📖 Read Story](https://rectorspace.com/work/core) • [🏛️ RECTOR LABS](https://github.com/RECTOR-LABS)
+## Overview
 
-</div>
+CORE is a single platform serving as the complete digital presence for RECTOR — portfolio, writings, CVs, and (planned) developer resources under one domain. Content lives in git, deploys are publishes: there is no database, no CMS, and no background workers.
 
----
+The stack is deliberately lean: Next.js 16 (App Router, RSC, SSG/ISR), React 19, TypeScript, Tailwind CSS v4 with CSS-first `@theme` tokens, and self-hosted JetBrains Mono. Live GitHub data (repos, contributions) is fetched through the GitHub API and cached with hourly ISR, degrading gracefully without a token.
 
-## 🎯 The Vision
+> [!TIP]
+> New to the codebase? Start with [`AGENTS.md`](AGENTS.md) — it maps every key file and the non-standard Next.js 16 conventions this repo relies on.
 
-A single platform serving as the complete digital presence for RECTOR — combining portfolio, experiments, writings, Islamic resources, and developer tools under one unified architecture.
+## Sections
 
-**Philosophy:** "Building for Eternity" — where technical excellence (dunya) meets purposeful impact (akhirah).
-
----
-
-## ✨ The 7-Section Architecture
-
-A single domain `rectorspace.com` with route-based sections:
+One domain, route-based sections. Every new section follows the same file-based content + loader pattern — mirror [`src/lib/content/posts.ts`](src/lib/content/posts.ts) over `content/<section>/*.md`.
 
 | Section | Route | Purpose | Status |
-|---------|-------|---------|--------|
-| 🏠 **Homepage** | `/` | Identity hub & project showcase | ✅ Live |
-| 💼 **Work** | `/work` | Story-driven project narratives | ✅ Live |
-| ✍️ **Journal** | `/journal` | Native file-based markdown blog | ✅ Live |
-| 📄 **Apply** | `/apply/*` | Targeted CVs (noindex) | ✅ Live |
-| 🧪 **Labs** | `/labs` | Experiments & learning projects | 📋 Planned |
-| 📚 **Cheatsheet** | `/cheatsheet` | Developer reference & notes | 📋 Planned |
-| 🕌 **Dakwa** / 📖 **Quran** | `/dakwa`, `/quran` | Da'wah & Quranic resources | 📋 Planned |
+|---|---|---|---|
+| Homepage | `/` | Identity hub & project showcase | **Live** |
+| Work | `/work`, `/work/:slug` | Story-driven project narratives | **Live** |
+| Journal | `/journal`, `/journal/:slug` | File-based markdown blog | **Live** |
+| Apply | `/apply/*` | Targeted CVs (noindex) | **Live** |
+| Labs | `/labs` | Experiments & learning projects | Planned |
+| Cheatsheet | `/cheatsheet` | Developer reference & notes | Planned |
+| Dakwa / Quran | `/dakwa`, `/quran` | Da'wah & Quranic resources | Planned |
 
-Each new section follows the same **file-based content + loader** pattern — content lives in git, and deploy = publish.
+## Get started
 
----
-
-## 🛠️ Tech Stack
-
-**Framework:**
-- Next.js 16 (App Router, React Server Components, SSG/ISR)
-- React 19 + TypeScript
-- Tailwind CSS v4 (CSS-first `@theme`)
-- Self-hosted JetBrains Mono (WOFF2)
-
-**Content & data (no database):**
-- File-based markdown + YAML, committed to git
-- GitHub API for live repo/contribution data, cached via **ISR** (hourly revalidate)
-- Vitest test suite
-
-**Infrastructure:**
-- Deployed on **Vercel** (global CDN, automatic HTTPS, auto-deploy from `main`)
-- GitHub Actions CI (lint · typecheck · test · build)
-
-> **Note for contributors:** this is Next.js 16 — APIs and conventions differ from older releases. See [`AGENTS.md`](AGENTS.md) and read `node_modules/next/dist/docs/` before writing Next-specific code.
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Node.js 20+ (22 recommended)
-- A GitHub token for the homepage repo/contribution data (optional — the homepage degrades gracefully without it)
-
-### Installation
+Prerequisites: Node.js 20+ (22 recommended) and git. An optional GitHub token enables live repo/contribution data on the homepage.
 
 ```bash
-# Clone
 git clone https://github.com/RECTOR-LABS/core.git
 cd core
-
-# Install
 npm install
-
-# (optional) GitHub data for the homepage
-echo "GITHUB_TOKEN=ghp_xxx" > .env.local   # read-only public_repo scope
-
-# Develop
-npm run dev          # http://localhost:3000
 ```
 
-### Common Commands
+Optional — GitHub data for the homepage (read-only public scope):
 
 ```bash
-npm run dev          # dev server (Turbopack)
-npm run build        # production build (set GITHUB_TOKEN for live repo data)
-npm run start        # serve the production build
-npm test             # vitest
-npx tsc --noEmit     # typecheck
-npm run lint         # eslint
-npm run resume:pdf   # render the resume PDF
+echo "GITHUB_TOKEN=ghp_xxx" > .env.local
+npm run dev        # http://localhost:3000
 ```
 
----
+> [!NOTE]
+> Without `GITHUB_TOKEN` the homepage still renders — repo and contribution data degrade gracefully. This behavior is unit-tested.
 
-## 📖 Architecture Highlights
+### Commands
 
-### File-based content (no CMS, no DB)
-Work stories and Journal posts are markdown files with YAML front matter in `content/work/*.md` and `content/journal/*.md`, loaded by framework-agnostic loaders in `src/lib/content/`. Achievements and CV data live in `data/*.yml`. To publish: add a file, commit, deploy.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server (Turbopack) |
+| `npm run build` | Production build (set `GITHUB_TOKEN` for live repo data) |
+| `npm run start` | Serve the production build |
+| `npm test` | Vitest suite |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Typecheck |
+| `npm run resume:pdf` | Render the resume PDF |
 
-### Live GitHub data via ISR
-`src/lib/github/` fetches repos + contribution data; the homepage and `/work` index revalidate hourly (`revalidate: 3600`) — no cron, no background workers. Missing token → graceful degradation (unit-tested).
+CI runs lint, typecheck, test, and build on every push (`.github/workflows/ci.yml`).
 
-### SEO & social parity
-A shared `src/lib/seo.ts` helper single-sources every page's title, `canonical`, Open Graph, and Twitter card. The OG image is generated with `next/og` and served at `/og-image.png`; `sitemap.ts` + `robots.ts` round it out.
+## Architecture
 
-### Design system
-NFT-inspired warm theme via Tailwind v4 `@theme` tokens in `src/app/globals.css` — Soft Cream `#FFF7E1`, Deep Brown `#3B2C22`, Sky `#41CFFF`, plus WCAG-AA darkened text tokens for readable links/stats on light surfaces (accessibility 100). DHH.dk/Basecamp-inspired: minimal nav, letter-style narrative, generous whitespace. The `/apply` CVs ship their own dark themes. Full spec: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+```
+src/
+  app/                    # App Router routes (RSC by default; client islands opt in with "use client")
+    layout.tsx            # Root metadata (metadataBase = SITE_URL) + fonts + VersionFooter
+    page.tsx              # Homepage — RSC + ISR, revalidate 3600
+    globals.css           # Tailwind v4 @theme tokens + component CSS
+    og-image.png/route.ts # OG image route handler (Satori)
+    sitemap.ts, robots.ts # Indexable routes (/apply excluded)
+    work/ journal/ apply/
+  lib/
+    site.ts               # SITE_URL — single source of truth
+    seo.ts                # pageMetadata(): shared title/canonical/OG/Twitter
+    og/render.tsx         # Satori OG composition
+    content/              # File loaders: posts, works, achievements, hackathons, resume, superteam
+    github/               # repos, contributions, tech-stack (needs GITHUB_TOKEN)
+    version.ts format.ts repo-time.ts
+  components/
+    home/ islands/ ui/ Markdown/ VersionFooter/
+content/{work,journal}/*.md   # YAML front matter + markdown body
+data/*.yml                    # achievements, hackathons, resume
+scripts/                      # gen-version.mjs, generate-resume-pdf.mjs
+```
 
----
+Key design decisions:
 
-## 🏆 Story
+- **File-based content, no CMS.** Work stories and journal posts are markdown with YAML front matter, loaded by framework-agnostic loaders in `src/lib/content/`. Publishing = commit + deploy. `process.cwd()` at build/runtime is the repo root; loaders read `content/`, `data/`, and `public/` from there.
+- **Live GitHub data via ISR.** `src/lib/github/` fetches repos and contributions; the homepage and `/work` index revalidate hourly. No cron, no workers — and a missing token degrades gracefully.
+- **SEO parity by construction.** `src/lib/seo.ts` single-sources every page's title, canonical, Open Graph, and Twitter card; the OG image is generated with `next/og` at `/og-image.png`, with `sitemap.ts` and `robots.ts` completing the picture.
+- **Design system in CSS.** Warm NFT-inspired theme via Tailwind v4 `@theme` tokens in `globals.css` — Soft Cream `#FFF7E1`, Deep Brown `#3B2C22`, Sky `#41CFFF` — with WCAG-AA darkened text tokens. Full spec: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+- **Next.js 16 specifics.** Dynamic route `params` is an awaited Promise, metadata merges layout → page, Tailwind v4 is CSS-first with no `tailwind.config.js`, and `next.config.ts` enables `experimental.inlineCss` to cut render-blocking CSS. Read `node_modules/next/dist/docs/` before writing Next-specific code.
 
-CORE began as a **Rails 8 monolith**, built in one weekend (Nov 2–3, 2025) and deployed to a VPS with CI/CD. In **June 2026** it was rewritten as a **Next.js 16 app and migrated to Vercel** — a parity-first port (Journal → Homepage → Work → Apply) with full SEO, **accessibility 100**, and **Lighthouse 100 across the board**, cut over with zero downtime. The Rails implementation lives on in git history.
+> [!IMPORTANT]
+> This is Next.js 16 — APIs and conventions differ from older releases. Check the bundled docs in `node_modules/next/dist/docs/` before writing framework code.
 
-**Philosophy applied:**
-- ✅ **Ihsan (Excellence):** edge cases, a11y, performance — 100%-working standard
-- ✅ **Amanah (Responsibility):** production-ready, documented, maintainable
-- ✅ **Avoid Israf (Waste):** lean, file-based, minimal dependencies
+## Development
 
----
+Testing is co-located: loaders, SEO helpers, and components carry their own `*.test.ts(x)` files (Vitest + Testing Library), with Playwright available for browser flows. Keep CI green with:
 
-## 🗺️ Roadmap
+```bash
+npm run lint && npx tsc --noEmit && npm test && npm run build
+```
 
-- [x] Foundation — Homepage, Work, Journal, Apply (live)
-- [x] Migration to Next.js 16 on Vercel (full parity, a11y 100, Lighthouse 100)
-- [ ] Labs — experiments & learning projects
-- [ ] Cheatsheet — developer reference notes
-- [ ] Dakwa & Quran — Islamic da'wah and Quranic resources
+Branches follow `feat/…`, `fix/…`, `docs/…`; commits are atomic (`<type>: <description>`).
 
----
+More documentation lives in [`docs/`](docs/) — deployment, DNS, the CV system, and the design system.
 
-## 🤝 Contributing
+## Resources
 
-Built by RECTOR LABS with **Ihsan** (excellence) and **Amanah** (responsibility).
-
-1. Fork the repository
-2. Create a typed feature branch (`feat/…`, `fix/…`, `docs/…`)
-3. Commit atomically (`<type>: <description>`)
-4. Ensure CI is green (`npm run lint && npx tsc --noEmit && npm test && npm run build`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-Open source under the MIT License.
-
----
-
-## 🔗 Links
-
-- 🌐 **Website:** [rectorspace.com](https://rectorspace.com)
-- 📖 **Project Story:** [rectorspace.com/work/core](https://rectorspace.com/work/core)
-- 🐙 **Personal GitHub:** [@rz1989s](https://github.com/rz1989s)
-- 🏛️ **Organization:** [RECTOR-LABS](https://github.com/RECTOR-LABS)
-
----
-
-## 🙏 Acknowledgments
-
-- **Next.js & Vercel** — for the framework and platform
-- **Tailwind CSS** — for the styling system
-- **Kenney.nl** — free pixel art assets
-- **GitHub** — for the API and platform
-- **Superteam** — inspiring the blockchain journey
-- **Allah SWT** — for the ability to create and learn
+- [rectorspace.com](https://rectorspace.com) — the live site
+- [Project story](https://rectorspace.com/work/core) — how CORE was built
+- [RECTOR LABS](https://github.com/RECTOR-LABS) — the organization
+- [Next.js documentation](https://nextjs.org/docs) · [Tailwind CSS v4](https://tailwindcss.com) · [Vercel](https://vercel.com/docs)
 
 ---
 
-<div align="center">
-
-**Built with Bismillah** 🕌
-
-*May this platform bring benefit to those who visit. Aamiin.*
-
----
-
-[🏛️ RECTOR LABS](https://github.com/RECTOR-LABS) | Building for Eternity
-
-</div>
+CORE began as a Rails 8 monolith (Nov 2025) and was rewritten as a Next.js 16 app on Vercel in June 2026 — parity-first, zero downtime. Built with Bismillah, with Ihsan (excellence) and Amanah (responsibility).

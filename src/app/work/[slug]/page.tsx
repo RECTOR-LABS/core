@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { loadWorks } from "@/lib/content/works";
 import { Markdown } from "@/components/Markdown";
+import { CaseOverview, ProjectInquiryLink } from "@/components/home/FlagshipProjects";
+import { getCaseSummary } from "@/lib/portfolio";
 
 // Memoised per render pass at build time — dedupes the three loadWorks() calls
 // without coupling the pure loader module to React.
@@ -45,9 +47,10 @@ export default async function WorkStory(
   const { slug } = await params;
   const work = getWorks().find(slug);
   if (!work) notFound();
+  const summary = await getCaseSummary(work);
 
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <main className={summary ? "portfolio portfolio-shell portfolio-detail font-mono" : "max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12"}>
       <div className="mb-6 sm:mb-8">
         <Link href="/work" className="text-link hover:text-[#E58C2E] transition-colors">
           ← Back to Work
@@ -55,7 +58,9 @@ export default async function WorkStory(
       </div>
       <article className="max-w-none">
         <header className="mb-6 sm:mb-8 pb-6 sm:pb-8 border-b-2 border-[#3B2C22]/10">
-          <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-[#3B2C22]">{work.title}</h1>
+          {summary && <p className="portfolio-kicker">Selected work / {work.category}</p>}
+          <h1 className={summary ? "portfolio-detail-title" : "text-2xl sm:text-4xl font-bold mb-4 text-[#3B2C22]"}>{work.title}</h1>
+          {summary && <p className="portfolio-detail-lede">{summary.headline}</p>}
           <div className="flex flex-wrap items-center gap-4 text-sm text-[#3B2C22]/70 mb-4">
             <span className="px-3 py-1 bg-[#A8E063] text-[#3B2C22] font-medium rounded">
               {work.status}
@@ -111,7 +116,19 @@ export default async function WorkStory(
             )}
           </div>
         </header>
-        <Markdown className="story-content text-[#3B2C22]">{work.body}</Markdown>
+        {summary ? (
+          <>
+            <CaseOverview summary={summary} />
+            <section className="portfolio-original-story" aria-label="Original project story">
+              <p className="portfolio-kicker">Original project story</p>
+              <Markdown className="story-content text-brown">{work.body}</Markdown>
+            </section>
+            <section className="portfolio-end-cta" aria-labelledby="case-inquiry">
+              <h2 id="case-inquiry">Working through a complex product idea?</h2>
+              <ProjectInquiryLink />
+            </section>
+          </>
+        ) : <Markdown className="story-content text-[#3B2C22]">{work.body}</Markdown>}
       </article>
     </main>
   );

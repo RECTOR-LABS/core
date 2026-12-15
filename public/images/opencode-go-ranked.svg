@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" height="660" role="img" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
+<title>OpenCode Go models ranked by Artificial Analysis Intelligence Index</title>
+<desc>Horizontal bar chart of the 25 scored OpenCode Go models, ascending from Kimi K3 at 17.4 to Gemini 4 Argon at 50.5. Kimi K3.1 Pro (46.6) is highlighted as the daily-driver pick and MiniMax M4 (46.7) as the repository-coding pick.</desc>
+<text x="0" y="20" font-size="15" font-weight="700" fill="#3B2C22">OpenCode Go — Intelligence Index</text>
+<text x="0" y="39" font-size="12" fill="#3B2C22" fill-opacity="0.7">Artificial Analysis v5.0.2 · Dec 2026 · 25 of 30 models scored · ascending</text>
+<rect x="0" y="50" width="10" height="10" rx="2" fill="#41CFFF"/>
+<text x="15" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">ceiling</text>
+<rect x="81" y="50" width="10" height="10" rx="2" fill="#A8E063"/>
+<text x="96" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">daily-driver pick</text>
+<rect x="228" y="50" width="10" height="10" rx="2" fill="#E58C2E"/>
+<text x="243" y="59" font-size="11.5" fill="#3B2C22" fill-opacity="0.8">repository-coding pick</text>
+<line x1="206.0" y1="78" x2="206.0" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="206.0" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">0</text>
+<line x1="284.2" y1="78" x2="284.2" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="284.2" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">10</text>
+<line x1="362.4" y1="78" x2="362.4" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="362.4" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">20</text>
+<line x1="440.5" y1="78" x2="440.5" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="440.5" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">30</text>
+<line x1="518.7" y1="78" x2="518.7" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="518.7" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">40</text>
+<line x1="596.9" y1="78" x2="596.9" y2="630" stroke="#3B2C22" stroke-opacity="0.12" stroke-width="1"/>
+<text x="596.9" y="652" font-size="10.5" fill="#3B2C22" fill-opacity="0.6" text-anchor="middle">50</text>
+<text x="196" y="627" font-size="12.5" fill="#3B2C22" text-anchor="end">Kimi K3</text>
+<rect x="206" y="616" width="136.0" height="14" rx="3" fill="#F9C846"/>
+<text x="348.0" y="627" font-size="12" fill="#3B2C22">17.4</text>
+<text x="196" y="605" font-size="12.5" fill="#3B2C22" text-anchor="end">Beam</text>
+<rect x="206" y="594" width="138.4" height="14" rx="3" fill="#F9C846"/>
+<text x="350.4" y="605" font-size="12" fill="#3B2C22">17.7</text>
+<text x="196" y="583" font-size="12.5" fill="#3B2C22" text-anchor="end">MiniMax-M3</text>
+<rect x="206" y="572" width="148.5" height="14" rx="3" fill="#F9C846"/>
+<text x="360.5" y="583" font-size="12" fill="#3B2C22">19.0</text>
+<text x="196" y="561" font-size="12.5" fill="#3B2C22" text-anchor="end">DeepSeek V4 Pro</text>
+<rect x="206" y="550" width="180.6" height="14" rx="3" fill="#F9C846"/>
+<text x="392.6" y="561" font-size="12" fill="#3B2C22">23.1</text>
+<text x="196" y="539" font-size="12.5" fill="#3B2C22" text-anchor="end">GPT-5.6 Luna</text>
+<rect x="206" y="528" width="186.1" height="14" rx="3" fill="#F9C846"/>
+<text x="398.1" y="539" font-size="12" fill="#3B2C22">23.8</text>
+<text x="196" y="517" font-size="12.5" fill="#3B2C22" text-anchor="end">Hy4 flash</text>
+<rect x="206" y="506" width="190.0" height="14" rx="3" fill="#F9C846"/>
+<text x="402.0" y="517" font-size="12" fill="#3B2C22">24.3</text>
+<text x="196" y="495" font-size="12.5" fill="#3B2C22" text-anchor="end">MiMo-V2.6-Flash</text>
+<rect x="206" y="484" width="209.5" height="14" rx="3" fill="#F9C846"/>
+<text x="421.5" y="495" font-size="12" fill="#3B2C22">26.8</text>
+<text x="196" y="473" font-size="12.5" fill="#3B2C22" text-anchor="end">GLM-5.3-Flash</text>
+<rect x="206" y="462" width="216.6" height="14" rx="3" fill="#F9C846"/>
+<text x="428.6" y="473" font-size="12" fill="#3B2C22">27.7</text>
+<text x="196" y="451" font-size="12.5" fill="#3B2C22" text-anchor="end">GPT-6 Luna</text>
+<rect x="206" y="440" width="218.1" height="14" rx="3" fill="#F9C846"/>
+<text x="430.1" y="451" font-size="12" fill="#3B2C22">27.9</text>
+<text x="196" y="429" font-size="12.5" fill="#3B2C22" text-anchor="end">Qwen3.8 Flash</text>
+<rect x="206" y="418" width="222.8" height="14" rx="3" fill="#F9C846"/>
+<text x="434.8" y="429" font-size="12" fill="#3B2C22">28.5</text>
+<text x="196" y="407" font-size="12.5" fill="#3B2C22" text-anchor="end">MiniMax M3.1 Flash</text>
+<rect x="206" y="396" width="227.5" height="14" rx="3" fill="#F9C846"/>
+<text x="439.5" y="407" font-size="12" fill="#3B2C22">29.1</text>
+<text x="196" y="385" font-size="12.5" fill="#3B2C22" text-anchor="end">MiMo-V2.6-Pro</text>
+<rect x="206" y="374" width="233.8" height="14" rx="3" fill="#F9C846"/>
+<text x="445.8" y="385" font-size="12" fill="#3B2C22">29.9</text>
+<text x="196" y="363" font-size="12.5" fill="#3B2C22" text-anchor="end">GLM-5.3</text>
+<rect x="206" y="352" width="247.1" height="14" rx="3" fill="#F9C846"/>
+<text x="459.1" y="363" font-size="12" fill="#3B2C22">31.6</text>
+<text x="196" y="341" font-size="12.5" fill="#3B2C22" text-anchor="end">DeepSeek V4.1 Flash 1017</text>
+<rect x="206" y="330" width="253.3" height="14" rx="3" fill="#F9C846"/>
+<text x="465.3" y="341" font-size="12" fill="#3B2C22">32.4</text>
+<text x="196" y="319" font-size="12.5" fill="#3B2C22" text-anchor="end">Qwen3.8 Max</text>
+<rect x="206" y="308" width="263.5" height="14" rx="3" fill="#F9C846"/>
+<text x="475.5" y="319" font-size="12" fill="#3B2C22">33.7</text>
+<text x="196" y="297" font-size="12.5" fill="#3B2C22" text-anchor="end">Hy4</text>
+<rect x="206" y="286" width="270.5" height="14" rx="3" fill="#F9C846"/>
+<text x="482.5" y="297" font-size="12" fill="#3B2C22">34.6</text>
+<text x="196" y="275" font-size="12.5" fill="#3B2C22" text-anchor="end">Grok 4.7</text>
+<rect x="206" y="264" width="276.8" height="14" rx="3" fill="#F9C846"/>
+<text x="488.8" y="275" font-size="12" fill="#3B2C22">35.4</text>
+<text x="196" y="253" font-size="12.5" fill="#3B2C22" text-anchor="end">Claude Haiku 5.5</text>
+<rect x="206" y="242" width="285.4" height="14" rx="3" fill="#F9C846"/>
+<text x="497.4" y="253" font-size="12" fill="#3B2C22">36.5</text>
+<text x="196" y="231" font-size="12.5" fill="#3B2C22" text-anchor="end">Muse Spark 1.3</text>
+<rect x="206" y="220" width="286.1" height="14" rx="3" fill="#F9C846"/>
+<text x="498.1" y="231" font-size="12" fill="#3B2C22">36.6</text>
+<text x="196" y="209" font-size="12.5" fill="#3B2C22" text-anchor="end">Step 5</text>
+<rect x="206" y="198" width="315.9" height="14" rx="3" fill="#F9C846"/>
+<text x="527.9" y="209" font-size="12" fill="#3B2C22">40.4</text>
+<text x="196" y="187" font-size="12.5" fill="#3B2C22" text-anchor="end">GLM-5.4</text>
+<rect x="206" y="176" width="326.0" height="14" rx="3" fill="#F9C846"/>
+<text x="538.0" y="187" font-size="12" fill="#3B2C22">41.7</text>
+<text x="196" y="165" font-size="12.5" fill="#3B2C22" text-anchor="end">Qwen4 Max</text>
+<rect x="206" y="154" width="334.6" height="14" rx="3" fill="#F9C846"/>
+<text x="546.6" y="165" font-size="12" fill="#3B2C22">42.8</text>
+<text x="196" y="143" font-size="12.5" fill="#3B2C22" text-anchor="end" font-weight="700">Kimi K3.1 Pro</text>
+<rect x="206" y="132" width="364.3" height="14" rx="3" fill="#A8E063"/>
+<text x="576.3" y="143" font-size="12" fill="#3B2C22" font-weight="700">46.6</text>
+<text x="196" y="121" font-size="12.5" fill="#3B2C22" text-anchor="end" font-weight="700">MiniMax M4</text>
+<rect x="206" y="110" width="365.1" height="14" rx="3" fill="#E58C2E"/>
+<text x="577.1" y="121" font-size="12" fill="#3B2C22" font-weight="700">46.7</text>
+<text x="196" y="99" font-size="12.5" fill="#3B2C22" text-anchor="end" font-weight="700">Gemini 4 Argon</text>
+<rect x="206" y="88" width="394.8" height="14" rx="3" fill="#41CFFF"/>
+<text x="606.8" y="99" font-size="12" fill="#3B2C22" font-weight="700">50.5</text>
+</svg>

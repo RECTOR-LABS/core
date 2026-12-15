@@ -53,12 +53,13 @@ const getResume = cache(() => loadResume());
 
 export function generateMetadata(): Metadata {
   const resume = getResume();
+  const title = `${resume.personal.name} — Head of Engineering (Crypto / Fintech)`;
   return {
-    title: "Rheza Sulaiman — Head of Engineering (Crypto / Fintech)",
+    title,
     description:
       "Crypto-native engineering leader. Tech Lead @ Arbital. 1st of 116 in a Solana security audit. Ships production systems across Rust, TypeScript, Python.",
     openGraph: {
-      title: "Rheza Sulaiman — Head of Engineering (Crypto / Fintech)",
+      title,
       description: resume.summary.web,
       type: "profile",
     },
@@ -68,9 +69,9 @@ export function generateMetadata(): Metadata {
 // ── Curated hero metrics (presentation-only; not the YAML stats) ────────────
 const METRICS = [
   { value: "1st", number: 1, sub: "of 116 · Solana security audit" },
-  { value: "13", number: 13, sub: "vulnerabilities reported" },
-  { value: "14", number: 14, sub: "wins · hackathons & bounties" },
-  { value: "$53K+", number: 53, sub: "ecosystem earnings" },
+  { value: "16", number: 16, sub: "vulnerabilities reported" },
+  { value: "15", number: 15, sub: "wins · hackathons & bounties" },
+  { value: "$54K+", number: 54, sub: "ecosystem earnings" },
   { value: "5+", number: 5, sub: "languages shipped to production" },
   { value: "64+", number: 64, sub: "public repositories" },
 ] as const;
@@ -90,7 +91,7 @@ const PRINCIPLES = [
   {
     icon: Zap,
     title: "Ship under pressure",
-    body: "14 competition wins translate hackathon velocity into production discipline — fast without cutting the edges that matter.",
+    body: "15 competition wins translate hackathon velocity into production discipline — fast without cutting the edges that matter.",
   },
   {
     icon: BookOpen,
@@ -157,8 +158,6 @@ export default function HeadOfEngineeringPage() {
               {personal.name}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              <span className="font-medium text-foreground">{personal.alias}</span>
-              {" · "}
               Head of Engineering — Fintech (Crypto)
             </p>
 

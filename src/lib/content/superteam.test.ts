@@ -62,11 +62,11 @@ describe("buildStats", () => {
     const result = buildStats({ totalEarnings, winCount, achievements: all }, stats);
 
     // Mirrors prod (curl https://rectorspace.com/apply/superteam):
-    //   $53,950+ / 14 / 13 / 64+ / 2
+    //   $54,350+ / 15 / 16 / 64+ / 2
     expect(result).toEqual([
       { label: "Ecosystem Earnings", value: `$${totalEarnings.toLocaleString("en-US")}+`, number: totalEarnings },
       { label: "Wins", value: String(winCount), number: winCount },
-      { label: "Vulnerabilities Found", value: "13", number: 13 },
+      { label: "Vulnerabilities Found", value: "16", number: 16 },
       { label: "Repositories", value: "64+", number: 64 },
       { label: "Grants Received", value: String(grants), number: grants },
     ]);
@@ -148,8 +148,8 @@ describe("sortAwardsByPrize", () => {
     const sorted = sortAwardsByPrize(all);
 
     const amounts = sorted.map((a) => a.prizeAmount);
-    // Prod order: 10000, 9000, 8500, 6500, 6000, 5000, 2000, 1500, 1500, 1500, 1000, 750, 400, 300
-    expect(amounts).toEqual([10000, 9000, 8500, 6500, 6000, 5000, 2000, 1500, 1500, 1500, 1000, 750, 400, 300]);
+    // Prod order: 10000, 9000, 8500, 6500, 6000, 5000, 2000, 1500, 1500, 1500, 1000, 750, 400, 400, 300
+    expect(amounts).toEqual([10000, 9000, 8500, 6500, 6000, 5000, 2000, 1500, 1500, 1500, 1000, 750, 400, 400, 300]);
 
     // Spot-check the leaders match the rendered prod cards.
     expect(sorted[0].title).toBe("SIP Protocol");
