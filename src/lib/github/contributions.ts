@@ -61,6 +61,14 @@ export interface YearContributions {
   longestStreak: number;
 }
 
+export type ContributionGraphData = Pick<YearContributions, "weeks" | "total" | "selectedYear" | "currentStreak" | "longestStreak">;
+export const CONTRIBUTION_YEAR_LIMIT = 5;
+
+export async function fetchContributionGraph(year: number): Promise<ContributionGraphData | null> {
+  const { weeks, total, selectedYear, currentStreak, longestStreak } = await fetchContributions(year);
+  return weeks.length ? { weeks, total, selectedYear, currentStreak, longestStreak } : null;
+}
+
 /** A year with its total contribution count. Returned by fetchAvailableYears. */
 export interface AvailableYear {
   year: number;

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { YearContributions } from "@/lib/github/contributions";
+import useSWR from "swr";
+import type { ContributionGraphData } from "@/lib/github/contributions";
 import { numberWithDelimiter } from "@/lib/format";
 
 // ---------------------------------------------------------------------------
@@ -9,8 +10,7 @@ import { numberWithDelimiter } from "@/lib/format";
 // ---------------------------------------------------------------------------
 
 interface ContributionGraphProps {
-  /** Tab years with their embedded data, newest-first, max 5. Mirrors available_years.first(5). */
-  years: Array<{ year: number; data: YearContributions }>;
+  years: Array<{ year: number; data?: ContributionGraphData }>;
   /** Initially-selected year (the page passes the current calendar year). */
   defaultYear: number;
 }
@@ -36,6 +36,12 @@ const fmtMonthDay = (d: string) =>
   formatUTC(d, { month: "short", day: "numeric" }); // "Jan 5"
 const fmtMonth = (d: string) => formatUTC(d, { month: "short" }); // "Jan"
 
+async function fetchYear(url: string): Promise<ContributionGraphData> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Contribution request failed: ${response.status}`);
+  return response.json();
+}
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -44,16 +50,41 @@ export function ContributionGraph({ years, defaultYear }: ContributionGraphProps
   const [selectedYear, setSelectedYear] = useState<number>(defaultYear);
   const [showDaily, setShowDaily] = useState(false);
 
-  // Guard: no years at all
-  if (years.length === 0) return null;
-
-  // Find selected year's data; fall back to first entry
   const selected = years.find((y) => y.year === selectedYear) ?? years[0];
+  const pendingYear = selected && !selected.data ? selected.year : null;
+  const { data: fetched, error, mutate } = useSWR<ContributionGraphData>(
+    pendingYear === null ? null : `/api/contributions/${pendingYear}`,
+    fetchYear,
+    { revalidateOnFocus: false, revalidateIfStale: false, shouldRetryOnError: false },
+  );
+  if (!selected || (selected.data && !selected.data.weeks.length)) return null;
 
-  // Guard: no contribution weeks
-  if (selected.data.weeks.length === 0) return null;
+  const data = selected.data ?? fetched;
+  const yearTabs = (
+    <div className="year-tabs" role="group" aria-label="Contribution year">
+      {years.map(({ year }) => (
+        <button
+          key={year}
+          type="button"
+          aria-pressed={selected.year === year}
+          className={"year-tab" + (selected.year === year ? " year-tab-active" : "")}
+          onClick={() => setSelectedYear(year)}
+        >
+          {year}
+        </button>
+      ))}
+    </div>
+  );
 
-  const { data } = selected;
+  if (!data) {
+    return (
+      <div className="contribution-container">
+        {yearTabs}
+        <p role="status" className="text-sm">{error ? `Could not load contributions for ${selected.year}.` : `Loading contributions for ${selected.year}…`}</p>
+        {error && <button type="button" className="year-tab" onClick={() => void mutate()}>Try again</button>}
+      </div>
+    );
+  }
 
   // -------------------------------------------------------------------------
   // 1. Busiest day — first element with the maximum count (Ruby max_by
@@ -130,22 +161,7 @@ export function ContributionGraph({ years, defaultYear }: ContributionGraphProps
   // -------------------------------------------------------------------------
   return (
     <div className="contribution-container">
-      {/* Year tabs */}
-      <div className="year-tabs">
-        {years.slice(0, 5).map((y) => (
-          <button
-            key={y.year}
-            type="button"
-            aria-pressed={selectedYear === y.year}
-            className={
-              "year-tab" + (selectedYear === y.year ? " year-tab-active" : "")
-            }
-            onClick={() => setSelectedYear(y.year)}
-          >
-            {y.year}
-          </button>
-        ))}
-      </div>
+      {yearTabs}
 
       {/* Streak badge */}
       <div className="streak-badge">{streakSegments}</div>
